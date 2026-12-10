@@ -1,11 +1,12 @@
+
 {
   "name": "kisonsomya-website",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "vite --config vite.config.ts",
+    "build": "prestruct build",
     "lint": "oxlint",
     "preview": "vite preview"
   },
@@ -27,6 +28,7 @@
     "@vitejs/plugin-react": "^6.1.2",
     "babel-plugin-react-compiler": "^1.0.0",
     "oxlint": "^1.90.0",
+    "prestruct": "^1.6.0",
     "typescript": "~7.0.2",
     "vite": "^8.3.6"
   }

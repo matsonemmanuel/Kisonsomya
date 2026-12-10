@@ -106,9 +106,9 @@ function Navbar() {
           <div className="h-[72px] w-px shrink-0 bg-gray-300" />
 
           <div className="flex min-w-0 flex-col justify-center">
-            <h1 className="text-[25px] font-extrabold leading-none tracking-tight text-[#102744]">
+            <p className="text-[25px] font-extrabold leading-none tracking-tight text-[#102744]">
               Kisonsomya
-            </h1>
+            </p>
 
             <p className="mt-1 max-w-[440px] text-[15px] font-bold leading-snug text-[#12652D] 2xl:text-[17px]">
               Community Initiative for Development Association (KCIDA)
