@@ -160,7 +160,7 @@ export default function YouthEmpowerment() {
               </Link>
 
               <Link
-                to="/get-involved"
+                to="/volunteer-with-us"
                 className="inline-flex items-center gap-3 rounded-full border border-white/60 px-7 py-3.5 font-bold text-white transition hover:bg-white hover:text-[#18352A]"
               >
                 Get Involved
@@ -597,7 +597,7 @@ export default function YouthEmpowerment() {
 
           <div className="mt-9 flex flex-wrap justify-center gap-4">
             <Link
-              to="/get-involved"
+              to="/volunteer-with-us"
               className="inline-flex items-center gap-3 rounded-full bg-[#247344] px-8 py-3.5 font-bold text-white transition hover:bg-[#185B35]"
             >
               Get Involved
