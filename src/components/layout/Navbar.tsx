@@ -135,11 +135,11 @@ function Navbar() {
             </a>
 
             <a
-              href="mailto:info@kisonsomya.org"
+              href="mailto:kcidainfor@gmail.com"
               className="flex shrink-0 items-center gap-2 transition hover:text-[#12652D]"
             >
               <Mail size={20} className="text-[#12652D]" />
-              info@kisonsomya.org
+              kcidainfor@gmail.com
             </a>
 
             <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
