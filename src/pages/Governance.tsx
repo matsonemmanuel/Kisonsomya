@@ -592,7 +592,7 @@ export default function Governance() {
 
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
-              to="/get-involved"
+              to="/volunteer-with-us"
               className="inline-flex items-center gap-2 rounded-full bg-[#91df61] px-7 py-3 font-bold text-[#123c1d] transition hover:bg-[#a7ed7d]"
             >
               Get Involved
