@@ -94,7 +94,7 @@ const programs = [
     title: "Education & Learning",
     description:
       "Promoting education centres, literacy and learning as pathways to community opportunity and development.",
-    link: "/what-we-do#education",
+    link: "/education-learning",
   },
   {
     image: publicAsset("Images/liveli.jpg"),
@@ -102,15 +102,15 @@ const programs = [
     title: "Sustainable Development",
     description:
       "Encouraging modified agriculture, production and economic transformation in the community.",
-    link: "/what-we-do#livelihoods",
+    link: "/sustainable-livelihoods",
   },
   {
     image: publicAsset("Images/comunity.jpg"),
     category: "Community",
-    title: "Community Development",
+    title: "Youth Empowerment",
     description:
       "Encouraging community participation and collective action in identifying and addressing local development needs.",
-    link: "/what-we-do#youth",
+    link: "/youth-empowerment",
   },
 ];
 
@@ -197,7 +197,7 @@ function Home() {
             <div className="mt-7 flex flex-wrap gap-4">
 
               <Link
-                to="/what-we-do"
+                to="/education-learning"
                 className="flex items-center gap-2 rounded-xl bg-[#82E64E] px-6 py-3 text-sm font-bold text-[#103E20] transition hover:bg-[#A0F477]"
               >
                 Our Work
@@ -205,7 +205,7 @@ function Home() {
               </Link>
 
               <Link
-                to="/about"
+                to="/our-story"
                 className="flex items-center gap-2 rounded-xl border border-white px-6 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-[#102744]"
               >
                 <PlayCircle size={19} />
@@ -367,7 +367,7 @@ function Home() {
           <div className="mt-7 flex flex-wrap gap-4">
 
             <Link
-              to="/about"
+              to="/our-story"
               className="flex items-center gap-2 rounded-full border-2 border-[#086329] px-7 py-3 text-sm font-bold text-[#086329] transition hover:bg-[#086329] hover:text-white"
             >
               Learn More
@@ -452,7 +452,7 @@ function Home() {
 
           <div className="mt-12 text-center">
             <Link
-              to="/what-we-do"
+              to="/education-learning"
               className="inline-flex items-center gap-2 rounded-lg bg-[#086329] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#064D20]"
             >
               Explore All Our Programs
@@ -580,7 +580,7 @@ function Home() {
               </p>
 
               <Link
-                to="/our-impact"
+                to="/education-learning"
                 className="mt-7 inline-flex items-center gap-2 font-bold text-[#086329] hover:gap-3"
               >
                 Explore Our Impact
@@ -670,7 +670,7 @@ function Home() {
             </div>
 
             <Link
-              to="/news"
+              to="/our-story"
               className="inline-flex items-center gap-2 font-bold text-[#086329] hover:gap-3"
             >
               View All Stories
@@ -710,7 +710,7 @@ function Home() {
                   </p>
 
                   <Link
-                    to="/news"
+                    to="/our-story"
                     className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#086329]"
                   >
                     Read More
@@ -748,7 +748,7 @@ function Home() {
           <div className="mt-9 flex flex-wrap justify-center gap-4">
 
             <Link
-              to="/get-involved"
+              to="/volunteer-with-us"
               className="rounded-lg bg-[#8EEA58] px-7 py-3.5 text-sm font-bold text-[#103E20] transition hover:bg-white"
             >
               Get Involved
