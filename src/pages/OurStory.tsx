@@ -198,7 +198,7 @@ export default function OurStory() {
 
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
-                to="/what-we-do"
+                to="/education-learning"
                 className="inline-flex items-center gap-2 rounded-full bg-[#08752e] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#075d26]"
               >
                 Explore Our Work
@@ -206,7 +206,7 @@ export default function OurStory() {
               </Link>
 
               <Link
-                to="/get-involved"
+                to="/volunteer-with-us"
                 className="inline-flex items-center gap-2 rounded-full border border-[#08752e] px-6 py-3 text-sm font-bold text-[#08752e] transition hover:bg-[#edf8ed]"
               >
                 Get Involved
