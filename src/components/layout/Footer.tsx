@@ -11,8 +11,6 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-import logo from "../../assets/logos/logoso.png";
-
 function Footer() {
   const linkClass =
     "flex items-center gap-2 text-sm text-gray-300 transition hover:translate-x-1 hover:text-[#A8E68A]";
@@ -38,7 +36,7 @@ function Footer() {
               aria-label="KCIDA Home"
             >
               <img
-                src={logo}
+                src="/logos/kcida-logo.png"
                 alt="Kisonsomya Community Initiative for Development Association Logo"
                 className="h-[76px] w-[76px] shrink-0 rounded-full bg-white p-1 object-contain shadow-md transition duration-300 group-hover:scale-105"
               />

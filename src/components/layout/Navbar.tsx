@@ -11,8 +11,6 @@ import {
   ChevronDown,
 } from "lucide-react";
 
-import logo from "../../assets/logos/log.png";
-
 const navigation = [
   {
     name: "About Us",
@@ -98,7 +96,7 @@ function Navbar() {
           className="flex min-w-0 shrink items-center gap-3 2xl:gap-4"
         >
           <img
-            src={logo}
+            src="/logos/kcida-logo.png"
             alt="KCIDA Logo"
             className="h-[76px] w-[76px] shrink-0 object-contain 2xl:h-[82px] 2xl:w-[82px]"
           />
