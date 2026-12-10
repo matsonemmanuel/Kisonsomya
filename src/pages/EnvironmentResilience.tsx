@@ -641,7 +641,7 @@ export default function EnvironmentResilience() {
 
           <div className="mt-9 flex flex-wrap justify-center gap-4">
             <Link
-              to="/get-involved"
+              to="/volunteer-with-us"
               className="inline-flex items-center gap-3 rounded-full bg-[#247344] px-8 py-3.5 font-bold text-white transition hover:bg-[#185B35]"
             >
               Get Involved
