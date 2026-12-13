@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --config vite.config.ts",
-    "build": "prestruct build",
+    "build": "prestruct build && node scripts/restore-assets.cjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },
