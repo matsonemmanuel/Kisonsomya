@@ -1,20 +1,20 @@
 
+import { useState } from "react";
+import type { FormEvent } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
   Phone,
   Mail,
   MapPin,
-
   Send,
   MessageCircle,
-  
   Navigation,
-  
   Handshake,
   HeartHandshake,
 } from "lucide-react";
-import type { FormEvent } from "react";
+
+const WEB3FORMS_ACCESS_KEY = "6a3ae6a8-74b8-4576-82bf-eec8db6098a1";
 
 const publicAsset = (path: string) =>
   `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
@@ -31,9 +31,9 @@ const contactDetails = [
   {
     icon: Mail,
     title: "Email Us",
-    detail: "info@kisonsomya.org",
+    detail: "kcidaifor@gmail.com",
     description: "Send us your questions or proposals.",
-    href: "mailto:info@kisonsomya.org",
+    href: "mailto:kcidaifor@gmail.com",
     action: "Send an Email",
   },
   {
@@ -57,48 +57,79 @@ const enquiryTypes = [
 ];
 
 export default function Contact() {
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const [submissionMessage, setSubmissionMessage] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     const form = event.currentTarget;
     const formData = new FormData(form);
 
+    formData.set("access_key", WEB3FORMS_ACCESS_KEY);
+
     const name = formData.get("name")?.toString().trim() || "";
-    const email = formData.get("email")?.toString().trim() || "";
-    const phone = formData.get("phone")?.toString().trim() || "";
-    const subject = formData.get("subject")?.toString() || "General Enquiry";
-    const message = formData.get("message")?.toString().trim() || "";
+    const subject =
+      formData.get("subject")?.toString() || "General Enquiry";
 
-    const emailSubject = encodeURIComponent(`KCIDA Website: ${subject}`);
+    formData.set("subject", `KCIDA Website: ${subject}`);
+    formData.set("from_name", name);
 
-    const emailBody = encodeURIComponent(
-      `Hello KCIDA Team,
+    setIsSubmitting(true);
+    setSubmissionMessage(null);
 
-Name: ${name}
-Email: ${email}
-Phone: ${phone || "Not provided"}
-Enquiry Type: ${subject}
+    try {
+      const response = await fetch(
+        "https://api.web3forms.com/submit",
+        {
+          method: "POST",
+          body: formData,
+          headers: {
+            Accept: "application/json",
+          },
+        }
+      );
 
-Message:
-${message}
+      const result = await response.json();
 
-Sent through the KCIDA website contact form.`
-    );
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.message ||
+            "Your message could not be sent. Please try again."
+        );
+      }
 
-    window.location.href =
-      `mailto:info@kisonsomya.org?subject=${emailSubject}&body=${emailBody}`;
+      setSubmissionMessage({
+        type: "success",
+        text: "Thank you for contacting KCIDA! Your message has been sent successfully. We will get back to you.",
+      });
+
+      form.reset();
+    } catch (error) {
+      setSubmissionMessage({
+        type: "error",
+        text:
+          error instanceof Error
+            ? error.message
+            : "Something went wrong. Please try again.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
     <main className="overflow-hidden bg-white text-slate-800">
-
       {/* HERO SECTION */}
       <section className="relative flex min-h-[520px] items-center overflow-hidden bg-[#073d2c] md:min-h-[590px]">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage:
-              `url('${publicAsset("Images/group.jpg")}')`,
+            backgroundImage: `url('${publicAsset("Images/group.jpg")}')`,
           }}
         />
 
@@ -106,7 +137,6 @@ Sent through the KCIDA website contact form.`
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-24 lg:px-10">
           <div className="max-w-3xl">
-
             <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2 text-sm font-semibold text-white backdrop-blur-sm">
               <MessageCircle size={18} className="text-[#a5df68]" />
               Get in Touch
@@ -135,14 +165,13 @@ Sent through the KCIDA website contact form.`
               </a>
 
               <a
-                href="tel:+256772345678"
+                href="tel:+256784871700"
                 className="inline-flex items-center gap-3 rounded-full border border-white/50 px-8 py-4 font-semibold text-white transition hover:bg-white hover:text-[#075438]"
               >
                 <Phone size={18} />
                 Call Us
               </a>
             </div>
-
           </div>
         </div>
       </section>
@@ -150,7 +179,6 @@ Sent through the KCIDA website contact form.`
       {/* INTRODUCTION */}
       <section className="px-6 py-16 lg:px-10">
         <div className="mx-auto max-w-4xl text-center">
-
           <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-[#68a83d]">
             We Are Here to Listen
           </p>
@@ -165,14 +193,12 @@ Sent through the KCIDA website contact form.`
             your questions, ideas and expressions of interest. Reach out
             and let us explore the possibilities together.
           </p>
-
         </div>
       </section>
 
       {/* CONTACT INFORMATION CARDS */}
       <section className="px-6 pb-20 lg:px-10">
         <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-3">
-
           {contactDetails.map((item) => {
             const Icon = item.icon;
 
@@ -199,8 +225,12 @@ Sent through the KCIDA website contact form.`
 
                 <a
                   href={item.href}
-                  target={item.title === "Our Location" ? "_blank" : undefined}
-                  rel={item.title === "Our Location" ? "noreferrer" : undefined}
+                  target={
+                    item.title === "Our Location" ? "_blank" : undefined
+                  }
+                  rel={
+                    item.title === "Our Location" ? "noreferrer" : undefined
+                  }
                   className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#27743e] transition hover:gap-3"
                 >
                   {item.action}
@@ -209,7 +239,6 @@ Sent through the KCIDA website contact form.`
               </div>
             );
           })}
-
         </div>
       </section>
 
@@ -219,10 +248,8 @@ Sent through the KCIDA website contact form.`
         className="bg-[#f3f8f1] px-6 py-20 lg:px-10"
       >
         <div className="mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-[1.35fr_0.75fr]">
-
           {/* FORM */}
           <div className="rounded-3xl bg-white p-7 shadow-lg sm:p-10 lg:p-12">
-
             <div className="mb-9">
               <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-[#68a83d]">
                 Contact Form
@@ -239,9 +266,7 @@ Sent through the KCIDA website contact form.`
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-6">
-
               <div className="grid gap-6 sm:grid-cols-2">
-
                 <div>
                   <label
                     htmlFor="name"
@@ -279,11 +304,9 @@ Sent through the KCIDA website contact form.`
                     className="w-full rounded-xl border border-slate-200 bg-[#fafcf9] px-4 py-4 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#65aa34] focus:ring-4 focus:ring-green-100"
                   />
                 </div>
-
               </div>
 
               <div className="grid gap-6 sm:grid-cols-2">
-
                 <div>
                   <label
                     htmlFor="phone"
@@ -328,7 +351,6 @@ Sent through the KCIDA website contact form.`
                     ))}
                   </select>
                 </div>
-
               </div>
 
               <div>
@@ -349,35 +371,47 @@ Sent through the KCIDA website contact form.`
                 />
               </div>
 
+              {/* SUCCESS OR ERROR MESSAGE */}
+              {submissionMessage && (
+                <div
+                  role="alert"
+                  aria-live="polite"
+                  className={`rounded-xl p-4 text-sm font-medium leading-6 ${
+                    submissionMessage.type === "success"
+                      ? "border border-green-200 bg-green-50 text-green-800"
+                      : "border border-red-200 bg-red-50 text-red-700"
+                  }`}
+                >
+                  {submissionMessage.text}
+                </div>
+              )}
+
+              {/* SUBMIT BUTTON */}
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#08713b] px-8 py-4 font-bold text-white shadow-md transition hover:-translate-y-1 hover:bg-[#075b32] sm:w-auto"
+                disabled={isSubmitting}
+                className="inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#08713b] px-8 py-4 font-bold text-white shadow-md transition hover:-translate-y-1 hover:bg-[#075b32] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 sm:w-auto"
               >
-                Send Message
+                {isSubmitting ? "Sending Message..." : "Send Message"}
                 <Send size={18} />
               </button>
 
               <p className="text-xs leading-6 text-slate-400">
-                Submitting this form opens your default email application
-                with your message prepared for KCIDA. Your message is not
-                automatically transmitted by this website.
+                Your message will be submitted directly to the KCIDA team.
+                We appreciate your interest and will respond as soon as
+                possible.
               </p>
-
             </form>
           </div>
 
           {/* SIDEBAR */}
           <div className="space-y-7">
-
             <div className="rounded-3xl bg-[#075438] p-8 text-white shadow-lg md:p-10">
-
               <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-[#a6df69]">
                 <MessageCircle size={29} />
               </div>
 
-              <h3 className="text-2xl font-extrabold">
-                Let's Talk
-              </h3>
+              <h3 className="text-2xl font-extrabold">Let's Talk</h3>
 
               <p className="mt-4 leading-8 text-white/80">
                 Have a question about our work, community priorities or
@@ -386,9 +420,8 @@ Sent through the KCIDA website contact form.`
               </p>
 
               <div className="mt-8 space-y-6 border-t border-white/15 pt-7">
-
                 <a
-                  href="tel:+256772345678"
+                  href="tel:+256784871700"
                   className="flex items-center gap-4"
                 >
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#a6df69]">
@@ -398,13 +431,13 @@ Sent through the KCIDA website contact form.`
                   <div>
                     <p className="text-xs text-white/60">Call Us</p>
                     <p className="mt-1 font-semibold">
-                      +256 772 345 678
+                      +256 784 871 700
                     </p>
                   </div>
                 </a>
 
                 <a
-                  href="mailto:info@kisonsomya.org"
+                  href="mailto:kcidaifor@gmail.com"
                   className="flex items-center gap-4"
                 >
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#a6df69]">
@@ -414,7 +447,7 @@ Sent through the KCIDA website contact form.`
                   <div className="min-w-0">
                     <p className="text-xs text-white/60">Email Address</p>
                     <p className="mt-1 break-all font-semibold">
-                      info@kisonsomya.org
+                      kcidaifor@gmail.com
                     </p>
                   </div>
                 </a>
@@ -431,13 +464,11 @@ Sent through the KCIDA website contact form.`
                     </p>
                   </div>
                 </div>
-
               </div>
             </div>
 
             {/* GET INVOLVED CARD */}
             <div className="rounded-3xl border border-green-100 bg-white p-8 shadow-sm">
-
               <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eaf5e3] text-[#27743e]">
                 <HeartHandshake size={29} />
               </div>
@@ -452,7 +483,6 @@ Sent through the KCIDA website contact form.`
               </p>
 
               <div className="mt-6 space-y-4">
-
                 <Link
                   to="/volunteer-with-us"
                   className="flex items-center justify-between border-b border-slate-100 pb-4 text-sm font-semibold text-[#27743e] hover:text-[#75bd3f]"
@@ -476,10 +506,8 @@ Sent through the KCIDA website contact form.`
                   Support Our Work
                   <ArrowRight size={17} />
                 </Link>
-
               </div>
             </div>
-
           </div>
         </div>
       </section>
@@ -487,9 +515,7 @@ Sent through the KCIDA website contact form.`
       {/* LOCATION SECTION */}
       <section className="px-6 py-20 lg:px-10">
         <div className="mx-auto max-w-7xl">
-
           <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-
             <div>
               <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-[#68a83d]">
                 Find Us
@@ -514,7 +540,6 @@ Sent through the KCIDA website contact form.`
               Get Directions
               <Navigation size={17} />
             </a>
-
           </div>
 
           <div className="overflow-hidden rounded-3xl border border-slate-200 bg-[#f3f8f1] shadow-lg">
@@ -534,18 +559,15 @@ Sent through the KCIDA website contact form.`
             Map displays the general Kisonsomya area. Contact KCIDA for
             precise directions to its office or meeting location.
           </p>
-
         </div>
       </section>
 
       {/* FINAL CTA */}
       <section className="relative overflow-hidden bg-[#075438] px-6 py-20 lg:px-10">
-
         <div className="absolute -right-20 -top-28 h-80 w-80 rounded-full border-[45px] border-white/5" />
         <div className="absolute -bottom-24 -left-20 h-72 w-72 rounded-full border-[40px] border-white/5" />
 
         <div className="relative z-10 mx-auto max-w-4xl text-center">
-
           <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-white/10 text-[#a6df69]">
             <Handshake size={34} />
           </div>
@@ -561,7 +583,6 @@ Sent through the KCIDA website contact form.`
           </p>
 
           <div className="mt-9 flex flex-wrap justify-center gap-4">
-
             <a
               href="mailto:info@kisonsomya.org"
               className="inline-flex items-center gap-3 rounded-full bg-[#8acb4b] px-8 py-4 font-bold text-white transition hover:bg-[#75b83a]"
@@ -576,11 +597,9 @@ Sent through the KCIDA website contact form.`
             >
               Discover Our Story
             </Link>
-
           </div>
         </div>
       </section>
-
     </main>
   );
 }
