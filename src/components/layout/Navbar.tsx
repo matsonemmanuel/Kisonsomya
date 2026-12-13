@@ -26,6 +26,7 @@ const navigation = [
   },
   {
     name: "What We Do",
+    path: "/education-learning",
     dropdown: [
       { name: "Education & Learning", path: "/education-learning" },
       { name: "Sustainable Livelihoods", path: "/sustainable-livelihoods" },
@@ -72,12 +73,11 @@ function Navbar() {
   }) => {
     return item.dropdown?.some(
       (subItem) => location.pathname === subItem.path
-    );
+    ) ?? false;
   };
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `relative cursor-pointer whitespace-nowrap py-3 text-sm font-semibold transition-colors
-    ${
+    `relative cursor-pointer whitespace-nowrap py-3 text-sm font-semibold transition-colors ${
       isActive
         ? "text-[#12652D] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:bg-[#12652D]"
         : "text-[#102744] hover:text-[#12652D]"
@@ -158,63 +158,101 @@ function Navbar() {
             </NavLink>
 
             {/* NAVIGATION ITEMS */}
-            {navigation.map((item) => (
-              <div key={item.name} className="group relative">
+            {navigation.map((item) => {
+              const dropdownActive = isDropdownActive(item);
 
-                {/* DROPDOWN PARENT */}
-                {item.dropdown ? (
-                  <button
-                    type="button"
-                    aria-haspopup="true"
-                    className={`relative flex cursor-pointer items-center gap-1 whitespace-nowrap py-3 text-sm font-semibold transition-colors ${
-                      isDropdownActive(item)
-                        ? "text-[#12652D]"
-                        : "text-[#102744] hover:text-[#12652D]"
-                    }`}
-                  >
-                    {item.name}
+              return (
+                <div key={item.name} className="group relative">
 
-                    <ChevronDown
-                      size={14}
-                      className="transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
-                    />
+                  {/* DROPDOWN PARENT */}
+                  {item.dropdown ? (
+                    <div className="flex items-center gap-1">
 
-                    {isDropdownActive(item) && (
-                      <span className="absolute bottom-0 left-0 h-[2px] w-full bg-[#12652D]" />
-                    )}
-                  </button>
-                ) : (
-                  /* NORMAL NAVIGATION LINK */
-                  <NavLink to={item.path!} className={navLinkClass}>
-                    {item.name}
-                  </NavLink>
-                )}
+                      {/* Parent text navigates when a path exists */}
+                      {item.path ? (
+                        <NavLink
+                          to={item.path}
+                          className={({ isActive }) =>
+                            `relative cursor-pointer whitespace-nowrap py-3 text-sm font-semibold transition-colors ${
+                              isActive || dropdownActive
+                                ? "text-[#12652D] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:bg-[#12652D]"
+                                : "text-[#102744] hover:text-[#12652D]"
+                            }`
+                          }
+                        >
+                          {item.name}
+                        </NavLink>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => toggleMenu(item.name)}
+                          aria-expanded={expandedMenu === item.name}
+                          className={`relative flex cursor-pointer items-center whitespace-nowrap py-3 text-sm font-semibold transition-colors ${
+                            dropdownActive
+                              ? "text-[#12652D]"
+                              : "text-[#102744] hover:text-[#12652D]"
+                          }`}
+                        >
+                          {item.name}
+                        </button>
+                      )}
 
-                {/* DESKTOP DROPDOWN */}
-                {item.dropdown && (
-                  <div className="invisible absolute left-0 top-full z-50 mt-1 w-64 translate-y-2 rounded-lg border border-gray-100 bg-white py-2 opacity-0 shadow-xl transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-
-                    {item.dropdown.map((subItem) => (
-                      <NavLink
-                        key={subItem.name}
-                        to={subItem.path}
-                        className={({ isActive }) =>
-                          `block cursor-pointer px-5 py-3 text-sm transition ${
-                            isActive
-                              ? "bg-green-50 font-semibold text-[#12652D]"
-                              : "text-[#102744] hover:bg-green-50 hover:text-[#12652D]"
-                          }`
-                        }
+                      {/* Separate dropdown arrow */}
+                      <button
+                        type="button"
+                        aria-label={`Toggle ${item.name} submenu`}
+                        aria-expanded={expandedMenu === item.name}
+                        onClick={() => toggleMenu(item.name)}
+                        className="cursor-pointer rounded p-1 text-[#102744] transition hover:bg-green-50 hover:text-[#12652D]"
                       >
-                        {subItem.name}
-                      </NavLink>
-                    ))}
+                        <ChevronDown
+                          size={14}
+                          className={`transition-transform duration-200 ${
+                            expandedMenu === item.name
+                              ? "rotate-180"
+                              : ""
+                          }`}
+                        />
+                      </button>
 
-                  </div>
-                )}
+                    </div>
+                  ) : (
+                    <NavLink to={item.path!} className={navLinkClass}>
+                      {item.name}
+                    </NavLink>
+                  )}
 
-              </div>
-            ))}
+                  {/* DESKTOP DROPDOWN */}
+                  {item.dropdown && (
+                    <div
+                      className={`absolute left-0 top-full z-50 mt-1 w-64 rounded-lg border border-gray-100 bg-white py-2 shadow-xl transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 ${
+                        expandedMenu === item.name
+                          ? "visible translate-y-0 opacity-100"
+                          : "invisible translate-y-2 opacity-0"
+                      }`}
+                    >
+                      {item.dropdown.map((subItem) => (
+                        <NavLink
+                          key={subItem.name}
+                          to={subItem.path}
+                          onClick={() => setExpandedMenu(null)}
+                          className={({ isActive }) =>
+                            `block cursor-pointer px-5 py-3 text-sm transition ${
+                              isActive
+                                ? "bg-green-50 font-semibold text-[#12652D]"
+                                : "text-[#102744] hover:bg-green-50 hover:text-[#12652D]"
+                            }`
+                          }
+                        >
+                          {subItem.name}
+                        </NavLink>
+                      ))}
+                    </div>
+                  )}
+
+                </div>
+              );
+            })}
 
             {/* DESKTOP DONATE */}
             <Link
@@ -264,72 +302,107 @@ function Navbar() {
             </NavLink>
 
             {/* MOBILE NAVIGATION ITEMS */}
-            {navigation.map((item) => (
-              <div key={item.name}>
+            {navigation.map((item) => {
+              const dropdownActive = isDropdownActive(item);
 
-                {/* DROPDOWN PARENT OR NORMAL LINK */}
-                {item.dropdown ? (
-                  <button
-                    type="button"
-                    aria-expanded={expandedMenu === item.name}
-                    onClick={() => toggleMenu(item.name)}
-                    className={`flex w-full cursor-pointer items-center justify-between rounded-lg px-4 py-3 text-left text-sm font-semibold transition ${
-                      expandedMenu === item.name || isDropdownActive(item)
-                        ? "bg-green-50 text-[#12652D]"
-                        : "text-[#102744] hover:bg-gray-50"
-                    }`}
-                  >
-                    <span>{item.name}</span>
+              return (
+                <div key={item.name}>
 
-                    <ChevronDown
-                      size={18}
-                      className={`transition-transform duration-200 ${
-                        expandedMenu === item.name ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-                ) : (
-                  <NavLink
-                    to={item.path!}
-                    onClick={closeMobileMenu}
-                    className={({ isActive }) =>
-                      `block cursor-pointer rounded-lg px-4 py-3 text-sm font-semibold ${
-                        isActive
-                          ? "bg-green-50 text-[#12652D]"
-                          : "text-[#102744] hover:bg-gray-50"
-                      }`
-                    }
-                  >
-                    {item.name}
-                  </NavLink>
-                )}
+                  {/* DROPDOWN PARENT */}
+                  {item.dropdown ? (
+                    <div>
 
-                {/* MOBILE DROPDOWN SUBMENU */}
-                {item.dropdown && expandedMenu === item.name && (
-                  <div className="ml-5 mt-1 border-l-2 border-green-100 pl-3">
-
-                    {item.dropdown.map((subItem) => (
-                      <NavLink
-                        key={subItem.name}
-                        to={subItem.path}
-                        onClick={closeMobileMenu}
-                        className={({ isActive }) =>
-                          `block cursor-pointer rounded-lg px-4 py-2.5 text-sm transition ${
-                            isActive
-                              ? "bg-green-50 font-semibold text-[#12652D]"
-                              : "text-gray-600 hover:bg-green-50 hover:text-[#12652D]"
-                          }`
-                        }
+                      <div
+                        className={`flex items-center justify-between rounded-lg transition ${
+                          dropdownActive || expandedMenu === item.name
+                            ? "bg-green-50 text-[#12652D]"
+                            : "text-[#102744] hover:bg-gray-50"
+                        }`}
                       >
-                        {subItem.name}
-                      </NavLink>
-                    ))}
 
-                  </div>
-                )}
+                        {/* Parent text is a navigation link when path exists */}
+                        {item.path ? (
+                          <NavLink
+                            to={item.path}
+                            onClick={closeMobileMenu}
+                            className="flex-1 cursor-pointer px-4 py-3 text-sm font-semibold"
+                          >
+                            {item.name}
+                          </NavLink>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => toggleMenu(item.name)}
+                            className="flex-1 cursor-pointer px-4 py-3 text-left text-sm font-semibold"
+                          >
+                            {item.name}
+                          </button>
+                        )}
 
-              </div>
-            ))}
+                        {/* Separate mobile dropdown arrow */}
+                        <button
+                          type="button"
+                          aria-label={`Toggle ${item.name} submenu`}
+                          aria-expanded={expandedMenu === item.name}
+                          onClick={() => toggleMenu(item.name)}
+                          className="cursor-pointer px-4 py-3"
+                        >
+                          <ChevronDown
+                            size={18}
+                            className={`transition-transform duration-200 ${
+                              expandedMenu === item.name
+                                ? "rotate-180"
+                                : ""
+                            }`}
+                          />
+                        </button>
+
+                      </div>
+
+                    </div>
+                  ) : (
+                    <NavLink
+                      to={item.path!}
+                      onClick={closeMobileMenu}
+                      className={({ isActive }) =>
+                        `block cursor-pointer rounded-lg px-4 py-3 text-sm font-semibold ${
+                          isActive
+                            ? "bg-green-50 text-[#12652D]"
+                            : "text-[#102744] hover:bg-gray-50"
+                        }`
+                      }
+                    >
+                      {item.name}
+                    </NavLink>
+                  )}
+
+                  {/* MOBILE DROPDOWN SUBMENU */}
+                  {item.dropdown && expandedMenu === item.name && (
+                    <div className="ml-5 mt-1 border-l-2 border-green-100 pl-3">
+
+                      {item.dropdown.map((subItem) => (
+                        <NavLink
+                          key={subItem.name}
+                          to={subItem.path}
+                          onClick={closeMobileMenu}
+                          className={({ isActive }) =>
+                            `block cursor-pointer rounded-lg px-4 py-2.5 text-sm transition ${
+                              isActive
+                                ? "bg-green-50 font-semibold text-[#12652D]"
+                                : "text-gray-600 hover:bg-green-50 hover:text-[#12652D]"
+                            }`
+                          }
+                        >
+                          {subItem.name}
+                        </NavLink>
+                      ))}
+
+                    </div>
+                  )}
+
+                </div>
+              );
+            })}
 
             {/* MOBILE DONATE BUTTON */}
             <Link

@@ -1,5 +1,5 @@
 
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
@@ -61,31 +61,71 @@ function AppLayout() {
         <Route path="/our-model" element={<OurModel />} />
 
         {/* What We Do */}
-        <Route path="/education-learning" element={<EducationLearning />} />
-        <Route path="/sustainable-livelihoods" element={<SustainableLivelihoods />} />
-        <Route path="/youth-empowerment" element={<YouthEmpowerment />} />
-        <Route path="/community-wellbeing" element={<CommunityWellbeing />} />
-        <Route path="/environment-resilience" element={<EnvironmentResilience />} />
+        <Route
+          path="/education-learning"
+          element={<EducationLearning />}
+        />
+        <Route
+          path="/sustainable-livelihoods"
+          element={<SustainableLivelihoods />}
+        />
+        <Route
+          path="/youth-empowerment"
+          element={<YouthEmpowerment />}
+        />
+        <Route
+          path="/community-wellbeing"
+          element={<CommunityWellbeing />}
+        />
+        <Route
+          path="/environment-resilience"
+          element={<EnvironmentResilience />}
+        />
 
         {/* Our Impact */}
         <Route path="/our-impact" element={<OurImpact />} />
 
         {/* Get Involved */}
-        <Route path="/volunteer-with-us" element={<VolunteerWithUs />} />
-        <Route path="/partner-with-us" element={<PartnerWithUs />} />
-        <Route path="/support-our-work" element={<SupportOurWork />} />
+        <Route
+          path="/volunteer-with-us"
+          element={<VolunteerWithUs />}
+        />
+        <Route
+          path="/partner-with-us"
+          element={<PartnerWithUs />}
+        />
+        <Route
+          path="/support-our-work"
+          element={<SupportOurWork />}
+        />
 
         {/* Contact and Donations */}
         <Route path="/contact" element={<Contact />} />
         <Route path="/donate" element={<Donate />} />
 
-        {/* General navigation pages */}
-        <Route path="/news" element={<PagePlaceholder title="News & Stories" />} />
-        <Route path="/what-we-do" element={<PagePlaceholder title="What We Do" />} />
-        <Route path="/get-involved" element={<PagePlaceholder title="Get Involved" />} />
+        {/* Redirect old What We Do address */}
+        <Route
+          path="/what-we-do"
+          element={
+            <Navigate to="/education-learning" replace />
+          }
+        />
+
+        {/* Other general navigation pages */}
+        <Route
+          path="/news"
+          element={<PagePlaceholder title="News & Stories" />}
+        />
+        <Route
+          path="/get-involved"
+          element={<PagePlaceholder title="Get Involved" />}
+        />
 
         {/* 404 */}
-        <Route path="*" element={<PagePlaceholder title="Page Not Found" />} />
+        <Route
+          path="*"
+          element={<PagePlaceholder title="Page Not Found" />}
+        />
       </Routes>
 
       <Footer />

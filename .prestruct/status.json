@@ -1,0 +1,88 @@
+{
+  "routeCount": 20,
+  "succeeded": 20,
+  "cached": 0,
+  "force": false,
+  "routes": [
+    {
+      "path": "/",
+      "cached": true
+    },
+    {
+      "path": "/about",
+      "cached": true
+    },
+    {
+      "path": "/our-story",
+      "cached": true
+    },
+    {
+      "path": "/our-team",
+      "cached": true
+    },
+    {
+      "path": "/governance",
+      "cached": true
+    },
+    {
+      "path": "/our-model",
+      "cached": true
+    },
+    {
+      "path": "/education-learning",
+      "cached": true
+    },
+    {
+      "path": "/sustainable-livelihoods",
+      "cached": true
+    },
+    {
+      "path": "/youth-empowerment",
+      "cached": true
+    },
+    {
+      "path": "/community-wellbeing",
+      "cached": true
+    },
+    {
+      "path": "/environment-resilience",
+      "cached": true
+    },
+    {
+      "path": "/our-impact",
+      "cached": true
+    },
+    {
+      "path": "/volunteer-with-us",
+      "cached": true
+    },
+    {
+      "path": "/partner-with-us",
+      "cached": true
+    },
+    {
+      "path": "/support-our-work",
+      "cached": true
+    },
+    {
+      "path": "/contact",
+      "cached": true
+    },
+    {
+      "path": "/donate",
+      "cached": true
+    },
+    {
+      "path": "/news",
+      "cached": true
+    },
+    {
+      "path": "/what-we-do",
+      "cached": true
+    },
+    {
+      "path": "/get-involved",
+      "cached": true
+    }
+  ]
+}
