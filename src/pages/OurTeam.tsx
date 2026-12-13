@@ -74,13 +74,13 @@ const leadershipTeam = [
 
 const trainers = [
   {
-    name: "Trainer profile to be added",
+    name: "Mary Faith",
     role: "Trainer / Facilitator",
     expertise: "Tailoring trainer.",
     image: publicAsset("Images/trainer1.jpg"),
   },
   {
-    name: "Trainer profile to be added",
+    name: "Swaibu Issah",
     role: "Trainer / Facilitator",
     expertise: "Building trainer.",
     image: publicAsset("Images/trainer2.jpg"),
