@@ -1,5 +1,5 @@
 
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
@@ -62,6 +62,10 @@ function AppLayout() {
 
         {/* What We Do */}
         <Route
+          path="/what-we-do"
+          element={<EducationLearning />}
+        />
+        <Route
           path="/education-learning"
           element={<EducationLearning />}
         />
@@ -102,14 +106,6 @@ function AppLayout() {
         {/* Contact and Donations */}
         <Route path="/contact" element={<Contact />} />
         <Route path="/donate" element={<Donate />} />
-
-        {/* Redirect old What We Do address */}
-        <Route
-          path="/what-we-do"
-          element={
-            <Navigate to="/education-learning" replace />
-          }
-        />
 
         {/* Other general navigation pages */}
         <Route
