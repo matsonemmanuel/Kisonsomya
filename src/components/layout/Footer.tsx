@@ -276,7 +276,7 @@ function Footer() {
                 </a>
 
                 <a
-                  href="mailto:info@kisonsomya.org"
+                  href="mailto:kcidainfor@gmail.com"
                   className="flex items-start gap-3 transition hover:text-[#A8E68A]"
                 >
                   <Mail
@@ -284,7 +284,7 @@ function Footer() {
                     className="mt-1 shrink-0 text-[#A8E68A]"
                   />
 
-                  <span>info@kisonsomya.org</span>
+                  <span>kcidainfor@gmail.com</span>
                 </a>
 
                 <div className="flex items-start gap-3">
