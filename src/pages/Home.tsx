@@ -766,52 +766,7 @@ function Home() {
         </div>
       </section>
 
-      {/* NEWSLETTER */}
-      <section className="mx-auto max-w-[1320px] px-5 py-16 sm:px-8">
-
-        <div className="flex flex-col items-center justify-between gap-8 rounded-2xl bg-[#F1F8ED] p-8 sm:flex-row sm:p-12">
-
-          <div className="max-w-lg">
-            <div className="flex items-center gap-2 text-[#086329]">
-              <Mail size={22} />
-              <span className="text-sm font-bold uppercase tracking-wider">
-                Stay Connected
-              </span>
-            </div>
-
-            <h2 className="mt-3 text-2xl font-extrabold text-[#102744]">
-              Follow Our Community Journey
-            </h2>
-
-            <p className="mt-3 text-sm leading-7 text-gray-600">
-              Keep informed about the association’s background, objectives and community development priorities.
-            </p>
-          </div>
-
-          <form
-            onSubmit={(event) => {
-              event.preventDefault();
-              alert("Newsletter subscription will be connected to the backend.");
-            }}
-            className="flex w-full max-w-md flex-col gap-3 sm:flex-row"
-          >
-            <input
-              type="email"
-              required
-              placeholder="Enter your email address"
-              className="min-w-0 flex-1 rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#086329]"
-            />
-
-            <button
-              type="submit"
-              className="rounded-lg bg-[#086329] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#064D20]"
-            >
-              Subscribe
-            </button>
-          </form>
-
-        </div>
-      </section>
+      
 
     </main>
   );

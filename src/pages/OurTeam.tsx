@@ -57,13 +57,13 @@ const leadershipTeam = [
     name: "Asaba Enock",
     role: "Member",
     image: publicAsset("Images/Asaba.jpg"),
-    description: "Leadership profile to be added.",
+    description: "",
   },
   {
     name: "Moses Aheebwa",
     role: "Member",
     image: publicAsset("Images/mosess.jpg"),
-    description: "Leadership profile to be added.",
+    description: "",
   },
 ];
 
