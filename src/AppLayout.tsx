@@ -113,8 +113,8 @@ function AppLayout() {
           element={<PagePlaceholder title="News & Stories" />}
         />
         <Route
-          path="/get-involved"
-          element={<PagePlaceholder title="Get Involved" />}
+          path="/volunteer-with-us"
+          element={<PagePlaceholder title="Volunteer with Us" />}
         />
 
         {/* 404 */}
