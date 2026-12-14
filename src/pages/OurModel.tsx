@@ -373,7 +373,7 @@ export default function OurModel() {
             </p>
 
             <Link
-              to="/get-involved"
+              to="/volunteer-with-us"
               className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#79B94B] px-7 py-3.5 font-bold text-white transition hover:bg-[#68A53E]"
             >
               Get Involved
@@ -538,7 +538,7 @@ export default function OurModel() {
 
           <div className="mt-9 flex flex-wrap justify-center gap-4">
             <Link
-              to="/get-involved"
+              to="/volunteer-with-us"
               className="inline-flex items-center gap-3 rounded-full bg-[#247344] px-8 py-3.5 font-bold text-white transition hover:bg-[#185B35]"
             >
               Get Involved
