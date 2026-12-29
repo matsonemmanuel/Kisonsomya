@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -16,12 +15,13 @@ import {
   ChevronRight,
   Quote,
   Globe2,
-  Mail,
   CalendarDays,
+  X,
 } from "lucide-react";
 
 const publicAsset = (path: string) =>
   `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
+
 const slides = [
   {
     image: publicAsset("Images/gal.png"),
@@ -49,32 +49,36 @@ const slides = [
   },
 ];
 
-
 const focusAreas = [
   {
     icon: GraduationCap,
     title: "Education & Learning",
-    description: "Promoting education, literacy and learning opportunities within the community.",
+    description:
+      "Promoting education, literacy and learning opportunities within the community.",
   },
   {
     icon: Leaf,
     title: "Sustainable Development",
-    description: "Encouraging modified agriculture, production and economic transformation.",
+    description:
+      "Encouraging modified agriculture, production and economic transformation.",
   },
   {
     icon: Users,
     title: "Economic Empowerment",
-    description: "Promoting poverty reduction, economic transformation and sustainable livelihoods.",
+    description:
+      "Promoting poverty reduction, economic transformation and sustainable livelihoods.",
   },
   {
     icon: HeartPulse,
     title: "Community Wellbeing",
-    description: "Promoting health, peace, prosperity and community wellbeing.",
+    description:
+      "Promoting health, peace, prosperity and community wellbeing.",
   },
   {
     icon: Sprout,
     title: "Environment & Resilience",
-    description: "Encouraging environmental conservation and sustainable use of resources.",
+    description:
+      "Encouraging environmental conservation and sustainable use of resources.",
   },
 ];
 
@@ -85,7 +89,6 @@ const impactStats = [
   { icon: Users, number: "Kikuube", label: "District" },
   { icon: Heart, number: "Uganda", label: "Country" },
 ];
-
 
 const programs = [
   {
@@ -114,8 +117,6 @@ const programs = [
   },
 ];
 
-
-
 const news = [
   {
     image: publicAsset("Images/slider4.jpg"),
@@ -143,9 +144,92 @@ const news = [
   },
 ];
 
+/* NEW: ACTIVITIES GALLERY PHOTOGRAPHS */
+const activities = [
+  {
+    image: publicAsset("Images/activities/church.jpg"),
+    title: "Community Engagement",
+    category: "Community",
+    description:
+      "Engaging with community members and local institutions.",
+  },
+  {
+    image: publicAsset("Images/activities/clapping.jpg"),
+    title: "Community Participation",
+    category: "Participation",
+    description:
+      "Bringing people together through shared community activities.",
+  },
+  {
+    image: publicAsset("Images/activities/engage.jpg"),
+    title: "Community Dialogue",
+    category: "Engagement",
+    description:
+      "Creating opportunities for interaction and community engagement.",
+  },
+  {
+    image: publicAsset("Images/activities/guidance.jpg"),
+    title: "Guidance and Mentorship",
+    category: "Mentorship",
+    description:
+      "Supporting learning, guidance and personal development.",
+  },
+  {
+    image: publicAsset("Images/activities/kids.jpg"),
+    title: "Children's Activities",
+    category: "Children",
+    description:
+      "Encouraging positive activities and engagement among children.",
+  },
+  {
+    image: publicAsset("Images/activities/outreach.jpg"),
+    title: "Community Outreach",
+    category: "Outreach",
+    description:
+      "Connecting with people through community outreach activities.",
+  },
+  {
+    image: publicAsset("Images/activities/praying.jpg"),
+    title: "Prayer and Fellowship",
+    category: "Fellowship",
+    description:
+      "Recognising the role of fellowship in community life.",
+  },
+  {
+    image: publicAsset("Images/activities/pray.jpg"),
+    title: "Community Fellowship",
+    category: "Fellowship",
+    description:
+      "Sharing moments of fellowship and connection within the community.",
+  },
+  {
+    image: publicAsset("Images/activities/radio.jpg"),
+    title: "Radio Engagement",
+    category: "Communication",
+    description:
+      "Using communication platforms to connect with the wider community.",
+  },
+  {
+    image: publicAsset("Images/activities/riding.jpg"),
+    title: "Community Activities",
+    category: "Participation",
+    description:
+      "Capturing moments from activities involving community members.",
+  },
+  {
+    image: publicAsset("Images/activities/youthss.jpg"),
+    title: "Youth Engagement",
+    category: "Youth",
+    description:
+      "Encouraging young people to participate in community development.",
+  },
+];
 
 function Home() {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [selectedActivity, setSelectedActivity] = useState<
+    (typeof activities)[number] | null
+  >(null);
 
   const nextSlide = () =>
     setActiveSlide((current) => (current + 1) % slides.length);
@@ -286,13 +370,11 @@ function Home() {
         </div>
       </section>
 
-      
       {/* IMPACT NUMBERS */}
       <section className="mx-auto mt-7 max-w-[1320px] px-5 sm:px-8">
 
         <div className="grid grid-cols-2 gap-y-8 rounded-2xl bg-gradient-to-r from-[#075525] to-[#08712F] px-5 py-9 text-white sm:grid-cols-3 xl:grid-cols-6 xl:items-center xl:gap-4 xl:px-8">
 
-          {/* SECTION TITLE */}
           <div className="flex items-center justify-center border-b border-white/30 pb-5 text-center sm:col-span-3 xl:col-span-1 xl:border-b-0 xl:border-r xl:pb-0 xl:pr-5">
             <h2 className="text-xl font-extrabold leading-tight sm:text-2xl">
               Our Organisation
@@ -301,7 +383,6 @@ function Home() {
             </h2>
           </div>
 
-          {/* ORGANISATION STATISTICS */}
           {impactStats.map((stat) => {
             const Icon = stat.icon;
 
@@ -310,10 +391,7 @@ function Home() {
                 key={stat.label}
                 className="flex min-w-0 flex-col items-center justify-center gap-2 px-2 text-center"
               >
-                <Icon
-                  size={27}
-                  className="shrink-0"
-                />
+                <Icon size={27} className="shrink-0" />
 
                 <span className="max-w-full break-words text-xl font-extrabold leading-tight sm:text-2xl">
                   {stat.number}
@@ -328,7 +406,6 @@ function Home() {
 
         </div>
       </section>
-
 
       {/* ABOUT US */}
       <section className="mx-auto grid max-w-[1320px] items-center gap-10 px-5 py-20 sm:px-8 lg:grid-cols-2">
@@ -357,11 +434,16 @@ function Home() {
           </h2>
 
           <p className="mt-5 text-base leading-8 text-gray-600">
-            Kisonsomya Community Initiative for Development Association (KCIDA) is a community-based association established in 2013 in Kisonsomya, Kabwoya Sub-county, Kikuube District, Uganda.
+            Kisonsomya Community Initiative for Development Association
+            (KCIDA) is a community-based association established in 2013
+            in Kisonsomya, Kabwoya Sub-county, Kikuube District, Uganda.
           </p>
 
           <p className="mt-4 text-base leading-8 text-gray-600">
-            Its constitution sets out a vision of a well-sustained community through education, modified agriculture and production, and a mission focused on helping people create opportunities for themselves.
+            Its constitution sets out a vision of a well-sustained
+            community through education, modified agriculture and
+            production, and a mission focused on helping people create
+            opportunities for themselves.
           </p>
 
           <div className="mt-7 flex flex-wrap gap-4">
@@ -402,7 +484,10 @@ function Home() {
             </h2>
 
             <p className="mt-4 leading-7 text-gray-600">
-              The association’s stated objectives address education, poverty reduction, health, environmental conservation, sustainable agriculture, economic empowerment and community development.
+              The association’s stated objectives address education,
+              poverty reduction, health, environmental conservation,
+              sustainable agriculture, economic empowerment and
+              community development.
             </p>
 
           </div>
@@ -463,6 +548,128 @@ function Home() {
         </div>
       </section>
 
+      {/* NEW: OUR ACTIVITIES IN ACTION */}
+      <section className="bg-white py-20">
+
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+
+          <div className="mx-auto mb-12 max-w-2xl text-center">
+
+            <span className="rounded-full bg-[#D4F5C6] px-4 py-2 text-xs font-bold text-[#086329]">
+              REAL MOMENTS • REAL COMMUNITY
+            </span>
+
+            <h2 className="mt-5 text-3xl font-extrabold text-[#102744] sm:text-4xl">
+              Our Activities in Action
+            </h2>
+
+            <p className="mt-4 leading-7 text-gray-600">
+              A glimpse into activities, engagements and moments
+              that bring people together and contribute to community life.
+            </p>
+
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+
+            {activities.map((activity) => (
+              <button
+                key={activity.title}
+                type="button"
+                onClick={() => setSelectedActivity(activity)}
+                className="group overflow-hidden rounded-2xl bg-white text-left shadow-md transition duration-300 hover:-translate-y-2 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-[#086329] focus:ring-offset-4"
+              >
+
+                <div className="relative h-[250px] overflow-hidden">
+
+                  <img
+                    src={activity.image}
+                    alt={activity.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                  />
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-70 transition group-hover:opacity-100" />
+
+                  <span className="absolute bottom-4 left-4 rounded-full bg-[#A8E68A] px-3 py-1.5 text-xs font-bold text-[#103E20]">
+                    {activity.category}
+                  </span>
+
+                </div>
+
+                <div className="p-5">
+
+                  <h3 className="text-lg font-bold text-[#102744] transition group-hover:text-[#086329]">
+                    {activity.title}
+                  </h3>
+
+                  <p className="mt-2 text-sm leading-6 text-gray-600">
+                    {activity.description}
+                  </p>
+
+                  
+
+                </div>
+
+              </button>
+            ))}
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* ACTIVITY PHOTO PREVIEW */}
+      {selectedActivity && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          onClick={() => setSelectedActivity(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedActivity.title}
+        >
+
+          <div
+            className="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+
+            <button
+              type="button"
+              onClick={() => setSelectedActivity(null)}
+              aria-label="Close photograph preview"
+              className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/70 text-white transition hover:bg-[#086329]"
+            >
+              <X size={22} />
+            </button>
+
+            <img
+              src={selectedActivity.image}
+              alt={selectedActivity.title}
+              className="max-h-[75vh] w-full object-contain bg-black"
+            />
+
+            <div className="p-6">
+
+              <span className="text-xs font-bold uppercase tracking-wider text-[#16813A]">
+                {selectedActivity.category}
+              </span>
+
+              <h3 className="mt-2 text-2xl font-extrabold text-[#102744]">
+                {selectedActivity.title}
+              </h3>
+
+              <p className="mt-2 text-sm leading-7 text-gray-600">
+                {selectedActivity.description}
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+      )}
+
       {/* OUR MODEL */}
       <section className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8">
 
@@ -479,7 +686,10 @@ function Home() {
             </h2>
 
             <p className="mt-5 leading-8 text-gray-600">
-              KCIDA’s constitution provides for member participation and collective decision-making through its governance structures, including the General Assembly and Executive Committee.
+              KCIDA’s constitution provides for member participation
+              and collective decision-making through its governance
+              structures, including the General Assembly and
+              Executive Committee.
             </p>
 
             <Link
@@ -498,22 +708,26 @@ function Home() {
               {
                 icon: Users,
                 title: "Member Participation",
-                description: "Providing for members to take part in association decisions.",
+                description:
+                  "Providing for members to take part in association decisions.",
               },
               {
                 icon: BookOpen,
                 title: "Education & Literacy",
-                description: "Supporting education and literacy as routes to opportunity.",
+                description:
+                  "Supporting education and literacy as routes to opportunity.",
               },
               {
                 icon: HandHeart,
                 title: "Accountability",
-                description: "Providing for financial oversight, record keeping and reporting.",
+                description:
+                  "Providing for financial oversight, record keeping and reporting.",
               },
               {
                 icon: Sprout,
                 title: "Sustainable Development",
-                description: "Pursuing education, agriculture and production for a well-sustained community.",
+                description:
+                  "Pursuing education, agriculture and production for a well-sustained community.",
               },
             ].map((item) => {
               const Icon = item.icon;
@@ -555,7 +769,10 @@ function Home() {
             </h2>
 
             <p className="mx-auto mt-4 max-w-2xl leading-7 text-gray-600">
-              The association’s constitution outlines objectives relating to education, poverty reduction, health, environmental conservation, sustainable agriculture, economic empowerment and community development.
+              The association’s constitution outlines objectives
+              relating to education, poverty reduction, health,
+              environmental conservation, sustainable agriculture,
+              economic empowerment and community development.
             </p>
           </div>
 
@@ -576,7 +793,11 @@ function Home() {
               </h3>
 
               <p className="mt-4 leading-8 text-gray-600">
-                KCIDA’s vision is a well-sustained community through education, modified agriculture and production. Its mission is to facilitate people in Kisonsomya, Kabwoya and Kikuube District to create opportunities for themselves.
+                KCIDA’s vision is a well-sustained community through
+                education, modified agriculture and production.
+                Its mission is to facilitate people in Kisonsomya,
+                Kabwoya and Kikuube District to create opportunities
+                for themselves.
               </p>
 
               <Link
@@ -609,35 +830,40 @@ function Home() {
             </h2>
 
             <p className="mt-4 leading-7 text-gray-600">
-              The association welcomes constructive collaboration that supports its documented objectives and community development priorities.
+              The association welcomes constructive collaboration
+              that supports its documented objectives and community
+              development priorities.
             </p>
 
           </div>
 
-          {/* Replace these placeholders with verified partner logos */}
           <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
 
-            {["Partner One", "Partner Two", "Partner Three", "Partner Four", "Partner Five"].map(
-              (partner) => (
-                <div
-                  key={partner}
-                  className="flex min-h-28 items-center justify-center rounded-xl border border-gray-100 bg-white px-4 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md"
-                >
-                  <div>
-                    <Globe2
-                      size={27}
-                      className="mx-auto text-[#086329]"
-                    />
-                    <p className="mt-2 text-sm font-semibold text-gray-500">
-                      {partner}
-                    </p>
-                    <p className="text-[10px] text-gray-400">
-                      Logo placeholder
-                    </p>
-                  </div>
+            {[
+              "Partner One",
+              "Partner Two",
+              "Partner Three",
+              "Partner Four",
+              "Partner Five",
+            ].map((partner) => (
+              <div
+                key={partner}
+                className="flex min-h-28 items-center justify-center rounded-xl border border-gray-100 bg-white px-4 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+              >
+                <div>
+                  <Globe2
+                    size={27}
+                    className="mx-auto text-[#086329]"
+                  />
+                  <p className="mt-2 text-sm font-semibold text-gray-500">
+                    {partner}
+                  </p>
+                  <p className="text-[10px] text-gray-400">
+                    Logo placeholder
+                  </p>
                 </div>
-              )
-            )}
+              </div>
+            ))}
 
           </div>
 
@@ -665,7 +891,8 @@ function Home() {
               </h2>
 
               <p className="mt-3 text-gray-600">
-                Explore the association’s background, governance records and development priorities.
+                Explore the association’s background, governance
+                records and development priorities.
               </p>
             </div>
 
@@ -742,7 +969,10 @@ function Home() {
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl leading-8 text-white/90">
-            Your constructive engagement and collaboration can support the association’s objectives in education, agriculture, health, environmental conservation and community development.
+            Your constructive engagement and collaboration can
+            support the association’s objectives in education,
+            agriculture, health, environmental conservation and
+            community development.
           </p>
 
           <div className="mt-9 flex flex-wrap justify-center gap-4">
@@ -765,8 +995,6 @@ function Home() {
           </div>
         </div>
       </section>
-
-      
 
     </main>
   );
